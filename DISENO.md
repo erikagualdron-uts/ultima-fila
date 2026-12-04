@@ -52,10 +52,10 @@ Estados de función: pocas sillas `#e8a33d` con texto `#2b1a00` y borde punteado
 | Navbar (`navbar-dark`, `sticky-top`) | Fondo `#651823`, borde inferior dorado 2 px, emblema con aro dorado y «The Back Row» en Bebas Neue, opciones según rol |
 | Tarjeta de película (`.peli`, fragmento `tarjetaPeli`) | Póster 2:3 grande con esquinas de 0,9 rem; cinta inferior con clasificación y duración; título en Bebas Neue; en hover sube 6 px, se marca el aro dorado y aparece «Comprar boletas». Dos por fila en celular |
 | Botones `.btn-uf`, `.btn-outline-uf` y `.btn-hora` | Principal borgoña relleno; secundario y horario con borde y texto dorados (punteado y ámbar si quedan pocas sillas, tachado si está agotada) |
-| Nav tabs | Bebas Neue, activa con línea dorada de 3 px |
+| Nav tabs | Bebas Neue, activa con línea dorada de 3 px. El menú de administración se desliza en pantallas angostas sin barra y deja la pestaña activa a la vista |
 | Form, form-select | Fondo `#1f0c10`, borde dorado fino; errores con `th:errors` e `.invalid-feedback` |
 | Selector de fecha (`calendario.js`, `.panel-calendario`) | Único calendario de la app, sin `input type="date"` nativo: en la cartelera (días con función con punto dorado) y en los campos de fecha de administración (`.campo-fecha`: se ve como un `form-select`, guarda el día en un input oculto y mantiene el valor al mostrar errores). Panel de tarjeta con borde dorado, mes en Bebas Neue, hoy con aro, día elegido dorado, días no elegibles apagados. Teclado: flechas, AvPág/RePág, Esc. A 375 px ocupa el ancho del campo |
-| Table | Cabecera borgoña con línea dorada, cuerpo `--uf-tarjeta`, contorno redondeado, sin barra de desplazamiento vertical |
+| Table | Cabecera borgoña con línea dorada, cuerpo `--uf-tarjeta`, contorno redondeado, sin barra vertical; la horizontal solo aparece si la tabla no cabe (fina y dorada) |
 | Modal | Fondo de tarjeta, borde dorado, cabecera borgoña |
 | Badge | Clasificación, estado de compra y boleta |
 | Alert / avisos | Avisos oscuros con borde dorado abajo a la derecha |

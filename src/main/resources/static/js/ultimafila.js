@@ -9,6 +9,14 @@
     actualizar();
   }
 
+  // Menú de administración: en pantallas angostas se desliza sin barra; deja a la vista la pestaña activa
+  var pestanaActiva = document.querySelector(".menu-admin .nav-link.active");
+  if (pestanaActiva) {
+    var pestanas = pestanaActiva.closest(".nav-tabs");
+    var izquierda = pestanaActiva.getBoundingClientRect().left - pestanas.getBoundingClientRect().left + pestanas.scrollLeft;
+    pestanas.scrollLeft = izquierda - (pestanas.clientWidth - pestanaActiva.offsetWidth) / 2;
+  }
+
   function cerrarAviso(aviso) {
     aviso.classList.add("saliendo");
     setTimeout(function () { aviso.remove(); }, 300);

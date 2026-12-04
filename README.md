@@ -23,7 +23,8 @@ cd ultima-fila
 
 En Windows (PowerShell o CMD): `.\mvnw.cmd spring-boot:run`. Cuando aparezca `Started UltimaFilaApplication`, abre **http://localhost:8093**.
 
-- Los datos de ejemplo se **recrean en cada arranque** (8 géneros, 12 películas, 3 salas, funciones de dos semanas y 5 usuarios). Lo que se haga en una sesión no se conserva al reiniciar.
+- Los datos de ejemplo se **recrean en cada arranque** (8 géneros, 12 películas, 3 salas, funciones de dos semanas, 5 usuarios y 11 compras con 26 boletas). Lo que se haga en una sesión no se conserva al reiniciar.
+- **Las compras y boletas (códigos `C-DEMO…` y `B-DEMO…`) son datos de ejemplo ficticios**, no uso real de la aplicación. Están fechadas del 4 al 6 de diciembre de 2026 para que el dashboard y la ocupación muestren movimiento esos días; no son resultados de pruebas. Las pruebas reales están en `especificaciones/pruebas-mysql.md`.
 - La base es un archivo en `./data/` (fuera de Git). Solo puede haber **una instancia** a la vez: si arrancas dos, la segunda falla con «The file is locked: ultimafila.mv.db».
 - Si el puerto 8093 está ocupado, usa otro: `./mvnw spring-boot:run "-Dspring-boot.run.arguments=--server.port=8094"`.
 - En macOS o Linux, si `./mvnw` responde «Permission denied», ejecuta `chmod +x mvnw` (o usa `sh mvnw spring-boot:run`).

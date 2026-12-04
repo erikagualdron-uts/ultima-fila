@@ -281,3 +281,49 @@ INSERT INTO usuarios (nombre_completo, documento, correo, password_hash, rol, ac
 ('Aurora Acomodadora', '1000000003', 'acomodador@luzdebarrio.test', 'c3d2e5b47f9a6c37:c65a13aff7bd9cb6322a356ec480b73feff5ceb49a8cb026f2f7131caf9eb70f', 'ACOMODADOR', TRUE, '2026-11-13 10:00:00'),
 ('Camila Cliente', '1000000004', 'camila@correo.test', 'd4c3f6a58e0b7d48:eeccaffdf07de9aa227d140bf26c90b2dd1916554c62402f991d9e7ba08001a2', 'CLIENTE', TRUE, '2026-11-13 10:00:00'),
 ('Carlos Cliente', '1000000005', 'carlos@correo.test', 'e5b4a7f69d1c8e59:d709ce40541ddd45f8e360c386fcd4b1ec3884972a19877a73f521c873230e59', 'CLIENTE', TRUE, '2026-11-13 10:00:00');
+
+-- Compras y boletas de EJEMPLO (ficticias): sirven para que el dashboard y la ocupación se vean con movimiento.
+-- No son uso real de la aplicación. Usuarios 2 (taquillero), 4 y 5 (clientes); funciones y sillas por su id.
+
+INSERT INTO compras (codigo, fecha_compra, total, canal, estado, id_cliente, id_vendedor) VALUES
+
+('C-DEMO0001', '2026-12-04 09:15:00', 20000.00, 'EN_LINEA', 'PAGADA', 4, NULL),
+('C-DEMO0002', '2026-12-04 10:40:00', 36000.00, 'TAQUILLA', 'PAGADA', NULL, 2),
+('C-DEMO0003', '2026-12-04 11:05:00', 20000.00, 'EN_LINEA', 'PAGADA', 5, NULL),
+('C-DEMO0004', '2026-12-04 12:20:00', 48000.00, 'EN_LINEA', 'PAGADA', 4, NULL),
+('C-DEMO0005', '2026-12-04 13:30:00', 10000.00, 'TAQUILLA', 'PAGADA', NULL, 2),
+('C-DEMO0006', '2026-12-04 08:50:00', 24000.00, 'EN_LINEA', 'CANCELADA', 5, NULL),
+('C-DEMO0007', '2026-12-05 09:30:00', 20000.00, 'EN_LINEA', 'PAGADA', 4, NULL),
+('C-DEMO0008', '2026-12-05 11:00:00', 36000.00, 'TAQUILLA', 'PAGADA', NULL, 2),
+('C-DEMO0009', '2026-12-05 14:10:00', 20000.00, 'EN_LINEA', 'PAGADA', 5, NULL),
+('C-DEMO0010', '2026-12-06 10:00:00', 20000.00, 'EN_LINEA', 'PAGADA', 4, NULL),
+('C-DEMO0011', '2026-12-06 12:15:00', 36000.00, 'TAQUILLA', 'PAGADA', NULL, 2);
+
+INSERT INTO boletas (codigo, precio, estado, fecha_ingreso, id_compra, id_funcion, id_silla) VALUES
+
+('B-DEMO0001', 10000.00, 'USADA', '2026-12-04 14:40:00', 1, 67, 20),
+('B-DEMO0002', 10000.00, 'USADA', '2026-12-04 14:41:00', 1, 67, 21),
+('B-DEMO0003', 12000.00, 'VENDIDA', NULL, 2, 68, 28),
+('B-DEMO0004', 12000.00, 'VENDIDA', NULL, 2, 68, 29),
+('B-DEMO0005', 12000.00, 'VENDIDA', NULL, 2, 68, 30),
+('B-DEMO0006', 10000.00, 'VENDIDA', NULL, 3, 69, 55),
+('B-DEMO0007', 10000.00, 'VENDIDA', NULL, 3, 69, 56),
+('B-DEMO0008', 12000.00, 'VENDIDA', NULL, 4, 70, 65),
+('B-DEMO0009', 12000.00, 'VENDIDA', NULL, 4, 70, 66),
+('B-DEMO0010', 12000.00, 'VENDIDA', NULL, 4, 70, 67),
+('B-DEMO0011', 12000.00, 'VENDIDA', NULL, 4, 70, 68),
+('B-DEMO0012', 10000.00, 'VENDIDA', NULL, 5, 71, 103),
+('B-DEMO0013', 12000.00, 'CANCELADA', NULL, 6, 72, 108),
+('B-DEMO0014', 12000.00, 'CANCELADA', NULL, 6, 72, 109),
+('B-DEMO0015', 10000.00, 'VENDIDA', NULL, 7, 73, 33),
+('B-DEMO0016', 10000.00, 'VENDIDA', NULL, 7, 73, 34),
+('B-DEMO0017', 12000.00, 'VENDIDA', NULL, 8, 74, 12),
+('B-DEMO0018', 12000.00, 'VENDIDA', NULL, 8, 74, 13),
+('B-DEMO0019', 12000.00, 'VENDIDA', NULL, 8, 74, 14),
+('B-DEMO0020', 10000.00, 'VENDIDA', NULL, 9, 75, 73),
+('B-DEMO0021', 10000.00, 'VENDIDA', NULL, 9, 75, 74),
+('B-DEMO0022', 10000.00, 'VENDIDA', NULL, 10, 79, 1),
+('B-DEMO0023', 10000.00, 'VENDIDA', NULL, 10, 79, 2),
+('B-DEMO0024', 12000.00, 'VENDIDA', NULL, 11, 80, 17),
+('B-DEMO0025', 12000.00, 'VENDIDA', NULL, 11, 80, 18),
+('B-DEMO0026', 12000.00, 'VENDIDA', NULL, 11, 80, 19);

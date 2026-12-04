@@ -71,7 +71,6 @@ Marca `[x]` al terminar. Cada requisito va en su rama `feature/REQ-CIN-XXX` con 
 
 ### Pendientes reales (a 4 de diciembre de 2026)
 
-- [ ] Decidir si el desplazamiento interno de las cinco tablas de administración a 375 px cumple NFR-CIN-003 (`revision-375px.md`, hallazgo 2)
 - [ ] Despliegue: `Dockerfile`, MySQL en Aiven (confirmar certificado y `DB_SSL_MODE`) y app en Render con el perfil `mysql`
 - [ ] Pruebas sin hacer: rendimiento (NFR-CIN-001), macOS y Linux, un teléfono físico y los criterios sin prueba registrada (`matriz-trazabilidad.md`, sección 4)
 

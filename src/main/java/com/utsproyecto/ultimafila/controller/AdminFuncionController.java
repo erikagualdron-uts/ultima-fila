@@ -5,6 +5,8 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.stereotype.Controller;
@@ -31,6 +33,7 @@ import jakarta.validation.Valid;
 public class AdminFuncionController {
 
 	private static final int MINUTOS_LIMPIEZA = 15;
+	private static final int POR_PAGINA = 10;
 	private static final DateTimeFormatter HORA = DateTimeFormatter.ofPattern("HH:mm");
 
 	private final FuncionRepository funcionRepository;
@@ -46,10 +49,11 @@ public class AdminFuncionController {
 
 	@GetMapping("/admin/funciones")
 	public String listar(@RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fecha,
-			@RequestParam(defaultValue = "0") long sala, Model model) {
+			@RequestParam(defaultValue = "0") long sala, @RequestParam(defaultValue = "1") int pagina, Model model) {
 		LocalDate dia = fecha == null ? LocalDate.now() : fecha;
-		model.addAttribute("funciones", funcionRepository.buscarParaAdmin(sala, fecha != null,
-				dia.atStartOfDay(), dia.plusDays(1).atStartOfDay()));
+		Page<Funcion> funciones = funcionRepository.buscarParaAdmin(sala, fecha != null, dia.atStartOfDay(),
+				dia.plusDays(1).atStartOfDay(), PageRequest.of(Math.max(pagina, 1) - 1, POR_PAGINA));
+		model.addAttribute("funciones", funciones);
 		model.addAttribute("salas", salaRepository.findAllByOrderByNombre());
 		model.addAttribute("fecha", fecha);
 		model.addAttribute("idSala", sala);

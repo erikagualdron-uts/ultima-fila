@@ -4,6 +4,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Objects;
 
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -29,6 +30,7 @@ import jakarta.validation.Valid;
 public class AdminUsuarioController {
 
 	private static final List<Rol> ROLES_DE_PERSONAL = List.of(Rol.TAQUILLERO, Rol.ACOMODADOR);
+	private static final int POR_PAGINA = 10;
 
 	private final UsuarioRepository usuarioRepository;
 
@@ -38,9 +40,10 @@ public class AdminUsuarioController {
 
 	// P-17: listado con filtro por rol y formulario de alta de personal
 	@GetMapping("/admin/usuarios")
-	public String listar(@RequestParam(required = false) Rol rol, Model model) {
+	public String listar(@RequestParam(required = false) Rol rol, @RequestParam(defaultValue = "1") int pagina,
+			Model model) {
 		model.addAttribute("personalForm", new PersonalForm());
-		return vista(rol, model);
+		return vista(rol, pagina, model);
 	}
 
 	@PostMapping("/admin/usuarios")
@@ -54,7 +57,7 @@ public class AdminUsuarioController {
 			errores.rejectValue("rol", "rol.invalido", "Elige Taquillero o Acomodador");
 		}
 		if (errores.hasErrors()) {
-			return vista(null, model);
+			return vista(null, 1, model);
 		}
 
 		Usuario usuario = new Usuario();
@@ -87,9 +90,10 @@ public class AdminUsuarioController {
 		return "redirect:/admin/usuarios";
 	}
 
-	private String vista(Rol rol, Model model) {
-		model.addAttribute("usuarios", rol == null ? usuarioRepository.findAllByOrderByRolAscNombreCompletoAsc()
-				: usuarioRepository.findByRolOrderByNombreCompleto(rol));
+	private String vista(Rol rol, int pagina, Model model) {
+		PageRequest solicitud = PageRequest.of(Math.max(pagina, 1) - 1, POR_PAGINA);
+		model.addAttribute("usuarios", rol == null ? usuarioRepository.findAllByOrderByRolAscNombreCompletoAsc(solicitud)
+				: usuarioRepository.findByRolOrderByNombreCompleto(rol, solicitud));
 		model.addAttribute("rolFiltro", rol);
 		model.addAttribute("roles", Rol.values());
 		model.addAttribute("rolesDePersonal", ROLES_DE_PERSONAL);

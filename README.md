@@ -4,6 +4,32 @@ Sistema web del **Cine Comunitario Luz de Barrio**: cartelera pública, compra d
 
 Spring Boot 4.2.0, Java 21, Thymeleaf, Spring Data JPA, Bootstrap 5. Base de datos **H2** por defecto y **MySQL** por perfil. Puerto **8093**.
 
+## Capturas de la aplicación
+
+### Inicio
+
+![Página de inicio de The Back Row con el emblema del cine, el lema «Tu cine, tu última fila» y la película destacada Blade Runner 2049 con los botones Comprar boletas, Ver cartelera, Iniciar sesión y Registrarme](docs/capturas/captura-2026-12-04-152740.png "Inicio de The Back Row")
+
+Página pública con la marca, el lema del cine y la película destacada, con accesos a comprar boletas, ver la cartelera, iniciar sesión y registrarse.
+
+### Iniciar sesión
+
+![Formulario de inicio de sesión con los campos Correo y Clave (con botón Mostrar), el botón Entrar y el enlace para registrarse](docs/capturas/captura-2026-12-04-152802.png "Iniciar sesión")
+
+Formulario con correo y clave (la clave se puede mostrar u ocultar) y un enlace para quien aún no tiene cuenta.
+
+### Administración: películas
+
+![Pantalla de administración de películas con el buscador por título, el botón Nueva película y una tabla con título, género, duración, clasificación, estado y las acciones Editar y Eliminar](docs/capturas/captura-2026-12-04-152832.png "Administración de películas")
+
+Listado de las 12 películas con búsqueda por título, clasificación por colores y las acciones para crear, editar y eliminar.
+
+### Mis boletas
+
+![Pantalla Mis boletas con las compras pagadas del cliente, cada una con su código, fecha, total, el botón Cancelar compra y la lista de sillas con película, sala, función y código de boleta](docs/capturas/captura-2026-12-04-152957.png "Mis boletas")
+
+Compras del cliente con su estado, total y opción de cancelar, y el detalle de cada boleta: silla, película, sala, función y código.
+
 ## Requisitos previos
 
 - **JDK 21** (`java -version` debe mostrar 21).

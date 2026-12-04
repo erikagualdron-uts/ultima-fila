@@ -35,9 +35,17 @@
         </div>
         <div class="row">
           <div class="col-12 col-sm-6 mb-3">
-            <label for="fecha" class="form-label">Fecha</label>
-            <input type="date" class="form-control" id="fecha" th:field="*{fecha}"
-                   th:classappend="${#fields.hasErrors('fecha')} ? 'is-invalid'">
+            <label for="btn-fecha" class="form-label">Fecha</label>
+            <div class="calendario-uf calendario-campo" data-campo-calendario data-vacio="Elegir fecha"
+                 th:attr="data-hoy=${#temporals.createToday()},data-min=${#temporals.createToday()}">
+              <input type="hidden" id="fecha" th:field="*{fecha}" data-campo-fecha>
+              <button type="button" class="form-control campo-fecha" id="btn-fecha" aria-haspopup="dialog" aria-expanded="false" aria-controls="panel-fecha"
+                      th:classappend="${#fields.hasErrors('fecha')} ? 'is-invalid'">
+                <span class="campo-fecha-texto">Elegir fecha</span>
+              </button>
+              <div class="invalid-feedback" th:errors="*{fecha}"></div>
+              <div class="panel-calendario" id="panel-fecha" role="dialog" aria-label="Elegir fecha" hidden></div>
+            </div>
             <div class="invalid-feedback" th:errors="*{fecha}"></div>
           </div>
           <div class="col-12 col-sm-6 mb-3">
@@ -67,6 +75,7 @@
 <footer th:replace="~{fragmentos/layout :: footer}"></footer>
 <div th:replace="~{fragmentos/layout :: alertas}"></div>
 <th:block th:replace="~{fragmentos/layout :: scripts}"></th:block>
+<script th:src="@{/js/calendario.js}"></script>
 <script th:src="@{/js/admin.js}"></script>
 </body>
 </html>

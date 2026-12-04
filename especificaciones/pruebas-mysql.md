@@ -65,3 +65,22 @@ El perdedor ve «La silla B1 ya fue vendida». Al final no existe ningún par (f
 - Dos ventanas de navegador reales (ver arriba).
 - Aiven. Falta confirmar el certificado y el valor de `DB_SSL_MODE` allí; se hace el domingo con el despliegue.
 - Carga con muchos usuarios. NFR-CIN-001 (menos de 2 s) no se midió en esta tanda.
+
+## Imagen Docker y defaults seguros (4 de diciembre de 2026)
+
+Pruebas de la rama `feature/despliegue`. Las pruebas de arriba (27 de noviembre) se hicieron con `DDL_AUTO=update` por defecto; desde esta rama el valor por defecto es `validate`.
+
+**Entorno:** MySQL 8.0.46 en un contenedor desechable (puerto 13306 en el equipo), imagen construida con `docker build` (Maven 3.9 y Java 21 para compilar, JRE 21 para ejecutar), contenedor de la aplicación en la misma red de Docker con `PORT=8096`. Credenciales solo en variables de entorno, con una clave generada para la prueba.
+
+| # | Prueba | Resultado |
+|---|---|---|
+| A | Defaults (`validate` y `never`) sobre una base **vacía** | La aplicación **no arranca** (código de salida 1, `Schema validation: missing table`). Es el comportamiento buscado: no crea ni borra nada |
+| B | Primer despliegue con `DDL_AUTO=create` y `DB_INIT=always` | Arranca en 6 s en el puerto de `PORT` (8096). 8 géneros, 12 películas, 3 salas, 124 sillas, 112 funciones y 5 usuarios. Inicio de sesión del administrador (302), cartelera (200) y ruta inexistente (404). Dashboard: 8 funciones hoy. El proceso corre como usuario `ultimafila`, no como root |
+| C | Reinicio con los defaults sobre la base ya creada, con una fila marcador insertada antes | Arranca en 5 s; los conteos de las 6 tablas son idénticos antes y después y la fila marcador sigue ahí. `validate` acepta el esquema que Hibernate crea en MySQL |
+| D | Registro de un cliente nuevo (escritura) sobre MySQL | 302; el usuario queda guardado con hash `sal:hash` de 81 caracteres |
+| E | `jar` local con el perfil `mysql` y los defaults, contra el mismo MySQL | Arranca en 6 s y la cartelera responde 200 |
+| F | `./mvnw test` con H2 en memoria y jar con perfil `h2` por defecto en `PORT=8095` | 20 pruebas, 0 fallos; el jar escucha el puerto de `PORT` |
+
+**No se probó:** Aiven (certificado y `DB_SSL_MODE=REQUIRED`), Render, compras ni cancelaciones sobre la imagen, y el comportamiento con `DB_INIT=always` sobre una base que ya tiene datos.
+
+**Cambio de comportamiento:** con una base vacía y sin variables, el perfil `mysql` ya no crea las tablas (antes las creaba sin datos). El README lo documenta.

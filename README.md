@@ -69,7 +69,7 @@ El perfil `mysql` usa las mismas entidades y repositorios: cambiar de base solo 
 | `DB_PORT` | No | `3306` | Puerto |
 | `DB_NAME` | No | `ultimafila` | Base de datos; se crea sola si no existe |
 | `DB_SSL_MODE` | No | `DISABLED` | Modo SSL del conector (`REQUIRED` en un MySQL administrado como Aiven) |
-| `DDL_AUTO` | No | `update` | Qué hace Hibernate con las tablas: `create` las recrea, `update` las conserva |
+| `DDL_AUTO` | No | `validate` | Qué hace Hibernate con las tablas: `validate` solo comprueba que existan y no modifica nada; `create` las recrea; `update` las ajusta |
 | `DB_INIT` | No | `never` | `always` carga `data.sql` (datos de ejemplo); `never` no la ejecuta |
 
 ### MySQL local con Docker (opcional)
@@ -100,18 +100,46 @@ En el primer arranque con `create` salen unos avisos `WARN` de `alter table … 
 
 ### Arranques siguientes (conservan los datos)
 
-Quita `DDL_AUTO` y `DB_INIT` (o déjalos en `update` y `never`):
+Quita `DDL_AUTO` y `DB_INIT` (los valores por defecto son `validate` y `never`, que nunca modifican la base):
 
 ```bash
 unset DDL_AUTO DB_INIT
 ./mvnw spring-boot:run
 ```
 
-En PowerShell: `Remove-Item Env:DDL_AUTO, Env:DB_INIT`. **No dejes `DB_INIT=always` ni `DDL_AUTO=create`** después del primer arranque: recargarían los datos de ejemplo o borrarían las tablas. Con una base vacía y los valores por defecto se crean las tablas pero **sin datos**, y no habrá cuentas para iniciar sesión.
+En PowerShell: `Remove-Item Env:DDL_AUTO, Env:DB_INIT`. **No dejes `DB_INIT=always` ni `DDL_AUTO=create`** después del primer arranque: recargarían los datos de ejemplo o borrarían las tablas. Con una base vacía y los valores por defecto la aplicación **no arranca** (error `Schema validation: missing table`), porque no crea nada: usa `DDL_AUTO=create` y `DB_INIT=always` solo la primera vez.
 
 ### Spring Tools for Eclipse
 
 Run Configurations → pestaña **Environment**: agrega `SPRING_PROFILES_ACTIVE`, `DB_USER`, `DB_PASSWORD` y las demás variables de la tabla.
+
+## Despliegue con Docker, Render y Aiven
+
+El `Dockerfile` compila el jar y lo ejecuta con un usuario sin privilegios. La aplicación escucha el puerto de la variable `PORT` (en Render la define la plataforma; en local sigue siendo 8093). Ninguna credencial va en el repositorio ni en la imagen: todo entra por variables de entorno.
+
+Probar la imagen en local contra un MySQL de Docker:
+
+```bash
+docker build -t ultimafila .
+docker network create ultimafila-red
+docker run -d --name ultimafila-mysql-prueba --network ultimafila-red -e MYSQL_ROOT_PASSWORD=<tu-clave> -e MYSQL_DATABASE=defaultdb mysql:8.0
+docker run -d --name ultimafila-app --network ultimafila-red -p 8096:8096 -e PORT=8096 -e SPRING_PROFILES_ACTIVE=mysql -e DB_HOST=ultimafila-mysql-prueba -e DB_NAME=defaultdb -e DB_USER=root -e DB_PASSWORD=<tu-clave> -e DDL_AUTO=create -e DB_INIT=always ultimafila
+```
+
+En Render, en el servicio web (entorno Docker), las variables son las de la tabla de MySQL más estas:
+
+| Variable | Valor |
+|---|---|
+| `SPRING_PROFILES_ACTIVE` | `mysql` |
+| `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD` | los de Aiven (el puerto no es 3306) |
+| `DB_NAME` | `defaultdb` (o el nombre de la base creada en Aiven) |
+| `DB_SSL_MODE` | `REQUIRED` |
+| `SPRING_THYMELEAF_CACHE` | `true` |
+| `SPRING_JPA_SHOW_SQL` | `false` |
+| `SERVER_FORWARD_HEADERS_STRATEGY` | `framework` |
+| `DDL_AUTO` y `DB_INIT` | `create` y `always` **solo en el primer despliegue**; bórralas cuando la cartelera cargue |
+
+Con `DDL_AUTO` y `DB_INIT` sin definir, un reinicio o un nuevo despliegue nunca borra ni recarga la base.
 
 ## Pruebas
 

@@ -54,7 +54,8 @@ Estados de función: pocas sillas `#e8a33d` con texto `#2b1a00` y borde punteado
 | Botones `.btn-uf`, `.btn-outline-uf` y `.btn-hora` | Principal borgoña relleno; secundario y horario con borde y texto dorados (punteado y ámbar si quedan pocas sillas, tachado si está agotada) |
 | Nav tabs | Bebas Neue, activa con línea dorada de 3 px |
 | Form, form-select | Fondo `#1f0c10`, borde dorado fino; errores con `th:errors` e `.invalid-feedback` |
-| Table | Cabecera borgoña con línea dorada, cuerpo `--uf-tarjeta`, contorno redondeado |
+| Selector de fecha (`calendario.js`, `.panel-calendario`) | Único calendario de la app, sin `input type="date"` nativo: en la cartelera (días con función con punto dorado) y en los campos de fecha de administración (`.campo-fecha`: se ve como un `form-select`, guarda el día en un input oculto y mantiene el valor al mostrar errores). Panel de tarjeta con borde dorado, mes en Bebas Neue, hoy con aro, día elegido dorado, días no elegibles apagados. Teclado: flechas, AvPág/RePág, Esc. A 375 px ocupa el ancho del campo |
+| Table | Cabecera borgoña con línea dorada, cuerpo `--uf-tarjeta`, contorno redondeado, sin barra de desplazamiento vertical |
 | Modal | Fondo de tarjeta, borde dorado, cabecera borgoña |
 | Badge | Clasificación, estado de compra y boleta |
 | Alert / avisos | Avisos oscuros con borde dorado abajo a la derecha |
@@ -111,6 +112,7 @@ El movimiento es sutil y moderado. Sirve para dar contexto (qué cambió, qué s
 | Navbar | Se compacta al bajar más de 40 px: logo a 0,86 y aparece sombra | padding, transform, opacity | 0,25 s |
 | Modales | Desvanecido con deslizamiento corto de 16 px | opacity, transform | 0,4 s |
 | Avisos | Aparecen subiendo 10 px y se cierran solos a los 3,5 s | opacity, transform | 0,25 s |
+| Panel del calendario | Aparece subiendo 10 px (misma animación que los avisos) | opacity, transform | 0,25 s |
 | Pestañas y filtros | La cartelera se desvanece, aparece el esqueleto y entran las tarjetas nuevas | opacity | 0,15 s |
 | Esqueleto de carga | Brillo suave de izquierda a derecha | transform | 1,4 s en bucle |
 

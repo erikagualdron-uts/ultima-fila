@@ -33,7 +33,7 @@
 
   // Filtros que se aplican solos al cambiar (el botón «Filtrar» sigue sirviendo sin JavaScript)
   document.querySelectorAll("form[data-autoenvio]").forEach(function (formulario) {
-    formulario.querySelectorAll("select, input[type='date']").forEach(function (campo) {
+    formulario.querySelectorAll("select, input[data-campo-fecha]").forEach(function (campo) {
       campo.addEventListener("change", function () { formulario.requestSubmit(); });
     });
   });

@@ -65,9 +65,14 @@ Marca `[x]` al terminar. Cada requisito va en su rama `feature/REQ-CIN-XXX` con 
 ### Ambos
 - [x] Pruebas de extremo a extremo sobre MySQL (incluida AC-015.1 con dos navegadores) · resultados en `pruebas-mysql.md`
 - [x] Revisión responsiva desde 375 px en todas las pantallas · resultados y hallazgos en `revision-375px.md`
-- [ ] README con pasos para H2 y MySQL (NFR-CIN-007)
-- [ ] Matriz de trazabilidad (REQ → responsable → tarea → código → prueba → pantalla → entidad)
+- [x] README con pasos para H2 y MySQL (NFR-CIN-007)
+- [x] Matriz de trazabilidad (REQ → responsable → tarea → código → prueba → pantalla → entidad) · `matriz-trazabilidad.md`
 - [ ] Sprint Review, Retrospective y release v1.0.0
+
+### Pendientes reales (a 4 de diciembre de 2026)
+
+- [ ] Despliegue: `Dockerfile`, MySQL en Aiven (confirmar certificado y `DB_SSL_MODE`) y app en Render con el perfil `mysql`
+- [ ] Pruebas sin hacer: rendimiento (NFR-CIN-001), macOS y Linux, un teléfono físico y los criterios sin prueba registrada (`matriz-trazabilidad.md`, sección 4)
 
 **Demostración y entrega final:** lunes 30 de noviembre de 2026.
 

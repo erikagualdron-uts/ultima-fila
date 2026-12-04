@@ -70,7 +70,7 @@
             <tr><th scope="col">Usuario</th><th scope="col">Rol</th><th scope="col">Estado</th><th scope="col" class="text-end">Acción</th></tr>
           </thead>
           <tbody aria-live="polite">
-            <tr th:each="u : ${usuarios}">
+            <tr th:each="u : ${usuarios.content}">
               <td>
                 <span th:text="${u.nombreCompleto}">Nombre</span><br>
                 <span class="small text-suave" th:text="${u.correo}">correo@correo.test</span>
@@ -110,10 +110,26 @@
                 </th:block>
               </td>
             </tr>
-            <tr th:if="${#lists.isEmpty(usuarios)}"><td colspan="4" class="text-suave">No hay usuarios con ese rol.</td></tr>
+            <tr th:if="${usuarios.empty}"><td colspan="4" class="text-suave">No hay usuarios con ese rol.</td></tr>
           </tbody>
         </table>
       </div>
+
+      <nav class="mt-3" aria-label="Paginación de usuarios" th:if="${usuarios.totalPages > 1}">
+        <ul class="pagination justify-content-center">
+          <li class="page-item" th:classappend="${usuarios.first} ? 'disabled'">
+            <a class="page-link" th:href="@{/admin/usuarios(pagina=${usuarios.number},rol=${rolFiltro})}">Anterior</a>
+          </li>
+          <li class="page-item" th:each="n : ${#numbers.sequence(1, usuarios.totalPages)}"
+              th:classappend="${n == usuarios.number + 1} ? 'active'">
+            <a class="page-link" th:href="@{/admin/usuarios(pagina=${n},rol=${rolFiltro})}" th:text="${n}"
+               th:attr="aria-current=${n == usuarios.number + 1} ? 'page'">1</a>
+          </li>
+          <li class="page-item" th:classappend="${usuarios.last} ? 'disabled'">
+            <a class="page-link" th:href="@{/admin/usuarios(pagina=${usuarios.number + 2},rol=${rolFiltro})}">Siguiente</a>
+          </li>
+        </ul>
+      </nav>
     </div>
   </div>
 </main>

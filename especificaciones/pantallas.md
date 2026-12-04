@@ -18,9 +18,9 @@ Plantillas Thymeleaf con HTML, CSS, JavaScript y Bootstrap, sobre un layout com�
 | P-12 | Formulario de película | `/admin/peliculas/nueva`, `/admin/peliculas/{id}/editar` | Administrador | Campos, selector de género y clasificación | 1 |
 | P-13 | Salas | `/admin/salas` | Administrador | Listado y formulario (filas y sillas por fila) | 1 |
 | P-14 | Sillas de la sala | `/admin/salas/{id}/sillas` | Administrador | Mapa para activar o marcar sillas fuera de servicio | 1 |
-| P-15 | Funciones | `/admin/funciones` | Administrador | Tabla filtrable por fecha y sala | 1 |
+| P-15 | Funciones | `/admin/funciones` | Administrador | Tabla filtrable por fecha y sala, con paginación (10 por página) | 1 |
 | P-16 | Formulario de función | `/admin/funciones/nueva` | Administrador | Película, sala, fecha, hora y precio; alerta de cruce | 1 |
-| P-17 | Usuarios | `/admin/usuarios` | Administrador | Filtro por rol, alta de personal, activar/inactivar | 2 |
+| P-17 | Usuarios | `/admin/usuarios` | Administrador | Filtro por rol, tabla con paginación (10 por página), alta de personal, activar/inactivar | 2 |
 | P-18 | Taquilla | `/taquilla` | Taquillero | Funciones del día con sillas libres y ventas del día | 2 |
 | P-19 | Control de ingreso | `/acomodador` | Acomodador | Campo de código y resultado en verde o rojo | 2 |
 | P-20 | Ocupación de función | `/acomodador/funciones/{id}` | Acomodador | Mapa con libres, vendidas e ingresadas y totales | 2 |

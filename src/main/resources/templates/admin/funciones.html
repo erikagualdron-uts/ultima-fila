@@ -46,7 +46,7 @@
         </tr>
       </thead>
       <tbody>
-        <tr th:each="f : ${funciones}" th:classappend="${f.estado.name() == 'CANCELADA'} ? 'fila-cancelada'">
+        <tr th:each="f : ${funciones.content}" th:classappend="${f.estado.name() == 'CANCELADA'} ? 'fila-cancelada'">
           <td th:text="${f.pelicula.titulo}">Película</td>
           <td th:text="${f.sala.nombre}">Sala 1</td>
           <td th:text="${#temporals.format(f.fechaHoraInicio, 'dd/MM/yyyy HH:mm')}">01/12/2026 18:00</td>
@@ -57,10 +57,26 @@
                   th:text="${f.estado.name() == 'PROGRAMADA'} ? 'Programada' : 'Cancelada'">Programada</span>
           </td>
         </tr>
-        <tr th:if="${#lists.isEmpty(funciones)}"><td colspan="6" class="text-suave">No hay funciones para ese filtro.</td></tr>
+        <tr th:if="${funciones.empty}"><td colspan="6" class="text-suave">No hay funciones para ese filtro.</td></tr>
       </tbody>
     </table>
   </div>
+
+  <nav class="mt-3" aria-label="Paginación de funciones" th:if="${funciones.totalPages > 1}">
+    <ul class="pagination justify-content-center">
+      <li class="page-item" th:classappend="${funciones.first} ? 'disabled'">
+        <a class="page-link" th:href="@{/admin/funciones(pagina=${funciones.number},fecha=${fecha},sala=${idSala})}">Anterior</a>
+      </li>
+      <li class="page-item" th:each="n : ${#numbers.sequence(1, funciones.totalPages)}"
+          th:classappend="${n == funciones.number + 1} ? 'active'">
+        <a class="page-link" th:href="@{/admin/funciones(pagina=${n},fecha=${fecha},sala=${idSala})}" th:text="${n}"
+           th:attr="aria-current=${n == funciones.number + 1} ? 'page'">1</a>
+      </li>
+      <li class="page-item" th:classappend="${funciones.last} ? 'disabled'">
+        <a class="page-link" th:href="@{/admin/funciones(pagina=${funciones.number + 2},fecha=${fecha},sala=${idSala})}">Siguiente</a>
+      </li>
+    </ul>
+  </nav>
 </main>
 
 <footer th:replace="~{fragmentos/layout :: footer}"></footer>

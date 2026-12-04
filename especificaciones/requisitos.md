@@ -74,6 +74,7 @@
 **EARS (Evento):** Cuando el administrador guarde una función con película, sala, fecha y hora futuras y precio mayor que cero, el sistema deberá crearla PROGRAMADA y calcular su fin como inicio más duración más 15 minutos (BR-CIN-003).
 - **AC-011.1** Given una película de 120 minutos When se programa a las 18:00 Then la función termina a las 20:15.
 - **AC-011.2** Given una fecha pasada When guarda la función Then ve «La función debe ser futura» And no se crea.
+- **AC-011.3** Given más de 10 funciones que cumplen el filtro When el administrador abre P-15 Then ve 10 por página And el paginador conserva la fecha y la sala elegidas.
 
 ### REQ-CIN-012 · Impedir funciones solapadas · YARC · P-16 · M
 **Historia:** Como administrador quiero que el sistema impida funciones solapadas para no ocupar la misma sala dos veces.
@@ -184,6 +185,7 @@
 **EARS (Evento):** Cuando el administrador cree una cuenta de Taquillero o Acomodador o inactive a un usuario, el sistema deberá aplicar el cambio e impedir el inicio de sesión de las cuentas inactivas, conservando sus ventas.
 - **AC-023.1** Given datos válidos y rol Acomodador When crea la cuenta Then el acomodador puede iniciar sesión And llega a control de ingreso.
 - **AC-023.2** Given un taquillero inactivado When intenta iniciar sesión Then ve «Cuenta inactiva» And sus ventas siguen en el dashboard.
+- **AC-023.3** Given más de 10 usuarios que cumplen el filtro When el administrador abre P-17 Then ve 10 por página And el paginador conserva el rol elegido.
 
 ### REQ-CIN-024 · Errores amigables · YARC · P-21 · S
 **Historia:** Como usuario quiero mensajes claros ante errores para saber cómo continuar.

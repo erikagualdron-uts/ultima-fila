@@ -1,6 +1,6 @@
 # Matriz de trazabilidad
 
-Une cada requisito con su responsable, su tarea, el código que lo implementa, la evidencia de prueba, la pantalla y la entidad. Estado al **27 de noviembre de 2026**, sobre `main` más los PR indicados como abiertos.
+Une cada requisito con su responsable, su tarea, el código que lo implementa, la evidencia de prueba, la pantalla y la entidad. Estado al **4 de diciembre de 2026**, sobre `main`.
 
 ## Cómo leerla
 
@@ -12,9 +12,9 @@ Une cada requisito con su responsable, su tarea, el código que lo implementa, l
   - **PR #n (pasos)**: el PR solo describe cómo probar; no registra resultados.
   - **MySQL**: [`pruebas-mysql.md`](pruebas-mysql.md) (MySQL 8.0.46, con consultas SQL de contraste).
   - **JUnit**: prueba automática de `./mvnw test`.
-  - **375 px**: [`revision-375px.md`](revision-375px.md), que llega con el PR #41 (abierto).
+  - **375 px**: [`revision-375px.md`](revision-375px.md), que llegó con el PR #41.
 - **Entidad:** tablas del [MER](mer.md) que el requisito lee o escribe.
-- **PR abiertos a esta fecha:** #41 (revisión a 375 px), #42 (mensajes de validación y detalles menores) y #43 (README). Mientras no se mezclen, los enlaces a `revision-375px.md` y a `README.md` no abren.
+- **PR de referencia ya mezclados:** #41 (revisión a 375 px), #42 (mensajes de validación y detalles menores) y #43 (README).
 
 ## 1. Requisitos funcionales
 
@@ -69,7 +69,7 @@ Une cada requisito con su responsable, su tarea, el código que lo implementa, l
 | NFR-CIN-004 Claves con hash y sal | `Claves` (SHA-256, `SecureRandom`) | Probado en MySQL: formato `sal:hash` de 81 caracteres, sin la clave en claro, en el registro y en las cuentas del personal |
 | NFR-CIN-005 Dos ventas simultáneas nunca terminan ambas aceptadas | Bloqueo `PESSIMISTIC_WRITE` sobre la función | Probado en MySQL con sesiones independientes en paralelo (10 rondas de 2, 5 de 4, cruce de sillas y taquilla contra compra en línea). No se usaron dos ventanas de navegador reales |
 | NFR-CIN-006 Igual con H2 y MySQL | Perfiles `h2` y `mysql` | Probado: pruebas sobre ambos perfiles y arranque de ambos en un clon limpio (PR #43) |
-| NFR-CIN-007 Arranca desde un clon limpio siguiendo solo el README | `README.md` | Probado en Windows con H2 y MySQL (PR #43, abierto). No probado en macOS ni Linux |
+| NFR-CIN-007 Arranca desde un clon limpio siguiendo solo el README | `README.md` | Probado en Windows con H2 y MySQL (PR #43). No probado en macOS ni Linux |
 
 ## 4. Huecos y observaciones
 
@@ -77,4 +77,4 @@ Une cada requisito con su responsable, su tarea, el código que lo implementa, l
 2. **Criterios sin prueba registrada:** AC-005.2 (clave incorrecta), AC-022.1 con 50 boletas y $ 500.000 (se probó la misma cuenta con otras cifras) y la función cancelada de BR-CIN-005. «La función ya terminó» (AC-020) solo está cubierta por JUnit.
 3. **Criterios probados solo en H2:** AC-008.1, 008.2, 010.2, 011.2 y 013.1/013.2 (según la descripción de sus PR); en MySQL se probaron los demás de cada requisito.
 4. **Sin probar:** NFR-CIN-001, Aiven, `mvnw` en macOS o Linux, dos ventanas de navegador reales y un teléfono físico.
-5. **Cambios transversales sin requisito propio:** zona horaria `America/Bogota`, `DB_SSL_MODE` y el conteo de sillas libres en sillas activas (PR #39); mensajes de validación en español (PR #42, abierto); y los PR de diseño (#20 a #24, #31 y #32), que no cambian el comportamiento de ningún requisito. El calendario de la cartelera (`calendario.js`, `inicioDeFuncionesDesde`) llegó con el rediseño (#31 y #32) y sostiene el filtro por fecha de REQ-CIN-002.
+5. **Cambios transversales sin requisito propio:** zona horaria `America/Bogota`, `DB_SSL_MODE` y el conteo de sillas libres en sillas activas (PR #39); mensajes de validación en español (PR #42); y los PR de diseño (#20 a #24, #31 y #32), que no cambian el comportamiento de ningún requisito. El calendario de la cartelera (`calendario.js`, `inicioDeFuncionesDesde`) llegó con el rediseño (#31 y #32) y sostiene el filtro por fecha de REQ-CIN-002.

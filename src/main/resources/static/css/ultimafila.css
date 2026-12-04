@@ -224,6 +224,7 @@ textarea:focus-visible, [tabindex]:focus-visible, .btn:focus-visible, .form-cont
 .modal.show .modal-dialog { transform: none; }
 
 .pagination {
+  flex-wrap: wrap;
   --bs-pagination-bg: var(--uf-tarjeta);
   --bs-pagination-color: var(--uf-enlace);
   --bs-pagination-border-color: var(--uf-borde);

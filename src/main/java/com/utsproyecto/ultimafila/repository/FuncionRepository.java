@@ -4,6 +4,8 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
@@ -39,11 +41,13 @@ public interface FuncionRepository extends JpaRepository<Funcion, Long> {
 	List<Funcion> buscarPorDia(@Param("estado") EstadoFuncion estado, @Param("desde") LocalDateTime desde,
 			@Param("hasta") LocalDateTime hasta);
 
-	@Query("SELECT f FROM Funcion f JOIN FETCH f.pelicula JOIN FETCH f.sala "
+	@Query(value = "SELECT f FROM Funcion f JOIN FETCH f.pelicula JOIN FETCH f.sala "
 			+ "WHERE (:idSala = 0 OR f.sala.id = :idSala) AND (:conFecha = false "
-			+ "OR (f.fechaHoraInicio >= :desde AND f.fechaHoraInicio < :hasta)) ORDER BY f.fechaHoraInicio")
-	List<Funcion> buscarParaAdmin(@Param("idSala") long idSala, @Param("conFecha") boolean conFecha,
-			@Param("desde") LocalDateTime desde, @Param("hasta") LocalDateTime hasta);
+			+ "OR (f.fechaHoraInicio >= :desde AND f.fechaHoraInicio < :hasta)) ORDER BY f.fechaHoraInicio",
+			countQuery = "SELECT COUNT(f) FROM Funcion f WHERE (:idSala = 0 OR f.sala.id = :idSala) "
+			+ "AND (:conFecha = false OR (f.fechaHoraInicio >= :desde AND f.fechaHoraInicio < :hasta))")
+	Page<Funcion> buscarParaAdmin(@Param("idSala") long idSala, @Param("conFecha") boolean conFecha,
+			@Param("desde") LocalDateTime desde, @Param("hasta") LocalDateTime hasta, Pageable pageable);
 
 	// Se cruzan si una empieza antes de que la otra termine; terminar justo cuando otra empieza no cuenta
 	@Query("SELECT f FROM Funcion f JOIN FETCH f.pelicula WHERE f.sala.id = :idSala AND f.estado = :estado "
